@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>일본어 기초 10분 마스터</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF6EC;--surf:#FFFFFF;--ink:#3F3A5A;--sub:#7A7391;--peach:#FFD9C7;--mint:#CDEFE0;--lav:#E4DDFB;--butter:#FFF0B8;--pri:#6F5BE0;--ok:#2F9E6E;--no:#D6455D;--line:#EADFD2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#231F33;--surf:#2F2A45;--ink:#F1EDFF;--sub:#B3ABD0;--peach:#5B3F44;--mint:#2C4D45;--lav:#3F3868;--butter:#58502C;--pri:#9A88FF;--ok:#5FD3A0;--no:#FF8DA1;--line:#443D63;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#231F33;--surf:#2F2A45;--ink:#F1EDFF;--sub:#B3ABD0;--peach:#5B3F44;--mint:#2C4D45;--lav:#3F3868;--butter:#58502C;--pri:#9A88FF;--ok:#5FD3A0;--no:#FF8DA1;--line:#443D63;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.5}
+.jp{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:700}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:24px;margin:4px 0 12px}
+.box{background:var(--surf);border-radius:22px;padding:14px;border:2px solid var(--line)}
+.row{display:flex;gap:8px;align-items:center}
+.sp{justify-content:space-between}
+.timer{display:flex;align-items:center;gap:12px;background:var(--butter)}
+.time{font-size:34px;min-width:104px;font-variant-numeric:tabular-nums}
+.bar{height:14px;border-radius:9px;background:var(--line);overflow:hidden;flex:1}
+.bar i{display:block;height:100%;width:0;background:var(--pri);border-radius:9px;transition:width .4s}
+.small{font-size:14px;color:var(--sub)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:18px;padding:12px 16px;min-height:48px;background:var(--lav)}
+button:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+button.p{background:var(--pri);color:#fff}
+.dark-p button.p{color:#1d1736}
+@media (prefers-color-scheme:dark){button.p{color:#1d1736}}
+.seg{display:flex;gap:6px;background:var(--lav);padding:5px;border-radius:20px;margin:12px 0}
+.seg button{flex:1;background:transparent;padding:10px}
+.seg button.on{background:var(--surf);box-shadow:0 1px 0 var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}
+.chip{flex:0 0 auto;min-width:74px;background:var(--peach);text-align:center;line-height:1.25;padding:8px 10px}
+.chip.on{outline:3px solid var(--pri)}
+.chip.done{background:var(--mint)}
+.card{perspective:900px;height:270px;margin:8px 0 14px;cursor:pointer}
+.in{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}
+.front{background:var(--peach)}
+.back{background:var(--mint);transform:rotateY(180deg)}
+.big{font-size:112px;line-height:1.1}
+.ko{font-size:56px;line-height:1.1}
+@media (prefers-reduced-motion:reduce){.in,.bar i{transition:none}}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btns button{flex:1}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{background:var(--lav);font-size:22px;text-align:center;padding:14px}
+.opt.jp{font-size:34px}
+.opt.right{background:var(--mint);outline:3px solid var(--ok)}
+.opt.wrong{background:var(--peach);outline:3px solid var(--no)}
+.fb{margin-top:12px;font-size:20px;text-align:center}
+.tbl{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fixed}
+.tbl th{font-weight:400;font-size:13px;color:var(--sub)}
+.tbl button{width:100%;padding:6px 0;min-height:56px;background:var(--peach);line-height:1.15}
+.tbl.k button{background:var(--lav)}
+.tbl button b{display:block;font-size:24px}
+.tbl button span{font-size:12px;color:var(--sub)}
+.tbl td.e{background:transparent}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;display:none;z-index:9;max-width:90%}
+h2{font-size:20px;margin:18px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>일본어 기초 10분 마스터</h1>
+  <div class="box timer">
+    <div class="time" id="time">10:00</div>
+    <button class="p" id="tbtn" data-a="timer">시작</button>
+    <button data-a="treset" aria-label="타이머 처음으로">↺</button>
+  </div>
+  <div class="box" style="margin-top:10px">
+    <div class="row sp"><span>오늘의 학습 진행률</span><span id="pct">0%</span></div>
+    <div class="bar" style="margin-top:8px;flex:none"><i id="pg"></i></div>
+    <div class="small" id="sum" style="margin-top:6px"></div>
+  </div>
+  <div class="seg" id="tabs"></div>
+  <div id="main"></div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const RAW=`あ|a|아|あめ|비
+い|i|이|いぬ|개
+う|u|우|うみ|바다
+え|e|에|えき|역
+お|o|오|おかね|돈
+か|ka|카|かさ|우산
+き|ki|키|きっぷ|표
+く|ku|쿠|くつ|신발
+け|ke|케|けしごむ|지우개
+こ|ko|코|こども|아이
+さ|sa|사|さかな|물고기
+し|shi|시|しお|소금
+す|su|스|すし|초밥
+せ|se|세|せかい|세계
+そ|so|소|そら|하늘
+た|ta|타|たまご|달걀
+ち|chi|치|ちず|지도
+つ|tsu|츠|つき|달
+て|te|테|てがみ|편지
+と|to|토|とけい|시계
+な|na|나|なつ|여름
+に|ni|니|にく|고기
+ぬ|nu|누|ぬいぐるみ|인형
+ね|ne|네|ねこ|고양이
+の|no|노|のり|김
+は|ha|하|はな|꽃
+ひ|hi|히|ひこうき|비행기
+ふ|fu|후|ふね|배
+へ|he|헤|へや|방
+ほ|ho|호|ほし|별
+ま|ma|마|まど|창문
+み|mi|미|みず|물
+む|mu|무|むし|벌레
+め|me|메|めがね|안경
+も|mo|모|もも|복숭아
+や|ya|야|やま|산
+ゆ|yu|유|ゆき|눈
+よ|yo|요|よる|밤
+ら|ra|라|らいおん|사자
+り|ri|리|りんご|사과
+る|ru|루|るす|부재중
+れ|re|레|れもん|레몬
+ろ|ro|로|ろく|숫자 6
+わ|wa|와|わたし|나
+を|wo|오|ほんを|책을 (조사 を)
+ん|n|응|ほん|책 (ん으로 끝나요)`;
+const D=RAW.split('\n').map(l=>{const[k,r,ko,w,m]=l.split('|');return{k,r,ko,w,m}});
+const MAP={};D.forEach(d=>MAP[d.k]=d);
+const ROWS=['あいうえお','かきくけこ','さしすせそ','たちつてと','なにぬねの','はひふへほ','まみむめも','や_ゆ_よ','らりるれろ','わ___を','ん____'];
+const VOW=['a','i','u','e','o'];
+const STAGES=[];for(let i=0;i<45;i+=5)STAGES.push(D.slice(i,i+5));STAGES[8].push(D[45]);
+const toK=s=>[...s].map(c=>{const n=c.charCodeAt(0);return n>=0x3041&&n<=0x3096?String.fromCharCode(n+0x60):c}).join('');
+const V=s=>S.script==='h'?s:toK(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>new Date().toLocaleDateString('sv');
+
+let P={done:{h:[],k:[]},script:'h',day:'',n:0};
+try{const r=localStorage.getItem('jp10');if(r)P=Object.assign(P,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('jp10',JSON.stringify(P))}catch(e){}};
+if(P.day!==today()){P.day=today();P.n=0}
+
+const S={tab:'learn',script:P.script||'h',stage:0,mode:'cards',ci:0,flip:false,seen:new Set(),qs:[],qi:0,score:0,pick:null,ans:0};
+const firstOpen=()=>{const i=[0,1,2,3,4,5,6,7,8].find(i=>!P.done[S.script].includes(i));return i===undefined?0:i};
+S.stage=firstOpen();
+const cur=()=>STAGES[S.stage];
+
+/* voice */
+let JV=null;
+let VN=0,warned=false;const loadV=()=>{try{const l=speechSynthesis.getVoices();VN=l.length;JV=l.find(v=>/^ja[-_]JP/i.test(v.lang))||l.find(v=>/^ja/i.test(v.lang))||null}catch(e){}};
+try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
+function say(t){
+ if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){showOpen();return}
+ try{const ss=speechSynthesis;loadV();
+  if(ss.speaking||ss.pending)ss.cancel();
+  const u=new SpeechSynthesisUtterance(t+'。');u.lang='ja-JP';u.rate=.85;u.volume=1;if(JV)u.voice=JV;
+  u.onerror=ev=>{if(ev.error!=='canceled'&&ev.error!=='interrupted')toast('음성 재생에 실패했어요. 기기 소리와 무음 모드를 확인해 주세요.')};
+  setTimeout(()=>{try{ss.resume();ss.speak(u)}catch(e){}},80);
+  if(!JV&&VN>0&&!warned){warned=true;toast('일본어 음성이 없는 기기예요. 설정 > 음성 출력(TTS)에서 일본어를 설치해 주세요.')}
+ }catch(e){toast('음성 재생을 시작하지 못했어요. 새 탭에서 링크를 열어 다시 시도해 주세요.')}}
+function showOpen(){
+ let b=document.getElementById('openb');
+ if(!b){b=document.createElement('div');b.id='openb';b.className='box';b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:10;background:var(--butter);max-width:536px;margin:0 auto';
+  const and=/Android/i.test(navigator.userAgent);
+  const url='intent://claude.ai/artifact/JoX7hGDUgBdcK8pwcNRL7V#Intent;scheme=https;package=com.android.chrome;end';
+  b.innerHTML='<div>지금 보고 있는 앱 안의 화면에서는 소리를 낼 수 없어요. 크롬이나 사파리에서 열면 발음이 나와요.</div><div class="btns">'+(and?'<a href="'+url+'" style="flex:1;text-decoration:none"><button class="p" style="width:100%">크롬으로 열기</button></a>':'')+'<button data-a="copy">링크 복사</button><button data-a="closeb">닫기</button></div>';
+  document.body.appendChild(b)}
+ b.style.display='block'}
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)}
+
+/* timer */
+let T=600,run=null;
+function drawT(){const m=String(Math.floor(T/60)).padStart(2,'0'),s=String(T%60).padStart(2,'0');document.getElementById('time').textContent=m+':'+s;document.getElementById('tbtn').textContent=run?'멈춤':(T===600?'시작':'계속')}
+function tick(){T--;if(T<=0){T=0;clearInterval(run);run=null;toast('10분 완료! 오늘도 수고했어요 🎉')}drawT()}
+function timerBtn(){if(run){clearInterval(run);run=null}else if(T>0){run=setInterval(tick,1000)}drawT()}
+function timerReset(){clearInterval(run);run=null;T=600;drawT()}
+
+/* progress */
+function prog(){const n=cur().length;let p=S.seen.size+S.ans;if(S.mode==='result')p=n+5;const pc=Math.min(100,Math.round(p/(n+5)*100));
+document.getElementById('pg').style.width=pc+'%';document.getElementById('pct').textContent=pc+'%';
+document.getElementById('sum').textContent='오늘 완료한 단계 '+P.n+'개 · 전체 '+P.done[S.script].length+'/9단계 ('+(S.script==='h'?'히라가나':'가타카나')+')'}
+
+function tabs(){document.getElementById('tabs').innerHTML=
+`<button class="${S.tab==='learn'?'on':''}" data-a="tab" data-v="learn">오늘의 학습</button><button class="${S.tab==='table'?'on':''}" data-a="tab" data-v="table">50음도 표</button>`}
+
+function scriptSeg(){return `<div class="seg"><button class="${S.script==='h'?'on':''}" data-a="script" data-v="h">히라가나 <span class="jp">あ</span></button><button class="${S.script==='k'?'on':''}" data-a="script" data-v="k">가타카나 <span class="jp">ア</span></button></div>`}
+
+function chips(){return `<div class="chips">`+STAGES.map((s,i)=>{const d=P.done[S.script].includes(i);return `<button class="chip ${i===S.stage?'on':''} ${d?'done':''}" data-a="stage" data-v="${i}">${d?'✓ ':''}${i+1}단계<br><span class="jp">${V(s[0].k)}</span></button>`}).join('')+`</div>`}
+
+function render(){
+  tabs();const m=document.getElementById('main');
+  if(S.tab==='table'){m.innerHTML=tableView()}
+  else if(S.mode==='cards'){m.innerHTML=scriptSeg()+chips()+cardView()}
+  else if(S.mode==='quiz'){m.innerHTML=quizView()}
+  else{m.innerHTML=resultView()}
+  prog();
+}
+
+function cardView(){const c=cur()[S.ci],n=cur().length,last=S.ci===n-1;
+return `<div class="small" style="text-align:center">${S.ci+1} / ${n} · 카드를 눌러 뒤집어 보세요</div>
+<div class="card ${S.flip?'f':''}" id="card" data-a="flip" tabindex="0" role="button" aria-label="카드 뒤집기">
+ <div class="in"><div class="face front"><div class="big jp">${V(c.k)}</div></div>
+ <div class="face back"><div class="ko">${c.ko}</div><div style="font-size:26px">${c.r}</div>
+ <div style="margin-top:10px" class="jp">${V(c.w)}</div><div>${c.m}</div></div></div></div>
+<div class="btns"><button class="p" data-a="say" style="font-size:20px">🔊 발음 듣기</button><button data-a="sayw">단어 듣기</button></div>
+<div class="btns"><button data-a="prev" ${S.ci===0?'disabled style="opacity:.4"':''}>이전</button>
+${last?`<button class="p" data-a="quiz">미니 퀴즈 시작</button>`:`<button class="p" data-a="next">다음 글자</button>`}</div>
+<p class="small">가타카나 모드에서는 연습을 위해 단어도 가타카나로 보여줘요.</p>`}
+
+function startQuiz(){const c=cur();S.qs=shuf(c).slice(0,5).map((x,i)=>({c:x,t:i%2?'ear':'eye',o:shuf([x,...shuf(D.filter(d=>d!==x)).slice(0,3)])}));
+S.qi=0;S.score=0;S.pick=null;S.ans=0;S.mode='quiz';render();qSpeak()}
+function qSpeak(){const q=S.qs[S.qi];if(q&&q.t==='ear')setTimeout(()=>say(q.c.k),250)}
+
+function quizView(){const q=S.qs[S.qi];let h=`<div class="box"><div class="small">문제 ${S.qi+1} / 5</div>`;
+if(q.t==='eye'){h+=`<div style="text-align:center"><div class="small">이 글자의 발음은?</div><div class="big jp">${V(q.c.k)}</div></div><div class="opts">`+q.o.map((o,i)=>opt(i,o,`${o.ko} (${o.r})`,'')).join('')+`</div>`}
+else{h+=`<div style="text-align:center"><div class="small">소리를 듣고 알맞은 글자를 골라요</div><button class="p" data-a="qsay" style="font-size:22px;margin:12px 0">🔊 다시 듣기</button></div><div class="opts" style="grid-template-columns:1fr 1fr">`+q.o.map((o,i)=>opt(i,o,V(o.k),'jp')).join('')+`</div>`}
+if(S.pick!==null){const ok=q.o[S.pick]===q.c;h+=`<div class="fb" style="color:${ok?'var(--ok)':'var(--no)'}">${ok?'정답이에요! 🎉':'아쉬워요! 정답은 '+V(q.c.k)+' ('+q.c.ko+', '+q.c.r+')'}</div><div class="btns"><button class="p" data-a="qnext">${S.qi===4?'결과 보기':'다음 문제'}</button></div>`}
+return h+`</div>`}
+function opt(i,o,txt,cls){const q=S.qs[S.qi];let st='';if(S.pick!==null){if(o===q.c)st='right';else if(i===S.pick)st='wrong'}
+return `<button class="opt ${cls} ${st}" data-a="pick" data-v="${i}" ${S.pick!==null?'disabled':''}>${txt}</button>`}
+
+function resultView(){const s=S.score;const msg=s===5?'완벽해요! 천재 아닌가요? 🌟':s===4?'아주 잘했어요! 거의 다 맞혔어요 👏':s===3?'좋아요! 꾸준히 하면 금방 늘어요 😊':'괜찮아요! 카드를 한 번 더 보면 훨씬 쉬워져요 💪';
+const hasNext=S.stage<8;
+return `<div class="box" style="text-align:center"><div class="small">${S.stage+1}단계 결과</div><div class="ko" style="margin:8px 0">${s} / 5</div><div style="font-size:21px">${msg}</div><p class="small">${S.stage+1}단계 완료가 저장됐어요.</p>
+<div class="btns"><button data-a="retry">카드 다시 보기</button>${hasNext?`<button class="p" data-a="nextstage">다음 단계로</button>`:`<button class="p" data-a="retry">처음부터 복습</button>`}</div></div>`}
+
+function tableView(){const g=(cls,f)=>`<table class="tbl ${cls}"><tr>${VOW.map(v=>`<th>${v}</th>`).join('')}</tr>`+ROWS.map(r=>`<tr>`+[...r].map(ch=>{if(ch==='_')return '<td class="e"></td>';const d=MAP[ch];return `<td><button data-a="tsay" data-v="${ch}" aria-label="${d.r}"><b class="jp">${f(ch)}</b><span>${d.r}</span></button></td>`}).join('')+`</tr>`).join('')+`</table>`;
+return `<div class="small">글자를 누르면 발음이 나와요. (기본 46자)</div><h2>히라가나</h2>${g('h',c=>c)}<h2>가타카나</h2>${g('k',toK)}`}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
+switch(a){
+case 'timer':timerBtn();break;
+case 'treset':timerReset();break;
+case 'tab':S.tab=v;render();break;
+case 'script':S.script=v;P.script=v;save();S.stage=firstOpen();S.ci=0;S.flip=false;S.seen=new Set();S.mode='cards';render();break;
+case 'stage':S.stage=+v;S.ci=0;S.flip=false;S.seen=new Set();S.mode='cards';render();break;
+case 'flip':{S.flip=!S.flip;document.getElementById('card').classList.toggle('f',S.flip);if(S.flip){S.seen.add(S.ci);prog()}break}
+case 'say':say(cur()[S.ci].k);break;
+case 'sayw':say(cur()[S.ci].w);break;
+case 'prev':S.ci--;S.flip=false;render();break;
+case 'next':S.ci++;S.flip=false;render();break;
+case 'quiz':startQuiz();break;
+case 'qsay':say(S.qs[S.qi].c.k);break;
+case 'pick':{S.pick=+v;const q=S.qs[S.qi];if(q.o[S.pick]===q.c)S.score++;S.ans=S.qi+1;render();break}
+case 'qnext':if(S.qi<4){S.qi++;S.pick=null;render();qSpeak()}else{finish()}break;
+case 'retry':S.mode='cards';S.ci=0;S.flip=false;S.seen=new Set();S.ans=0;render();break;
+case 'nextstage':S.stage++;S.mode='cards';S.ci=0;S.flip=false;S.seen=new Set();S.ans=0;render();break;
+case 'tsay':say(v);break;
+case 'closeb':document.getElementById('openb').style.display='none';break;
+case 'copy':try{navigator.clipboard.writeText('https://claude.ai/artifact/JoX7hGDUgBdcK8pwcNRL7V').then(()=>toast('링크를 복사했어요. 크롬이나 사파리에 붙여넣어 주세요.'),()=>toast('복사에 실패했어요. 주소창의 링크를 직접 복사해 주세요.'))}catch(x){toast('주소창의 링크를 직접 복사해 주세요.')}break;
+}});
+function finish(){const d=P.done[S.script];if(!d.includes(S.stage)){d.push(S.stage);P.n++}P.day=today();save();S.mode='result';render()}
+drawT();render();
+</script>
+</body>
+</html>
